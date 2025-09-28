@@ -1,0 +1,81 @@
+digraph AgriSense {
+	dpi=200 nodesep=0.6 rankdir=TB ranksep=0.8 splines=true
+	A [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/farmer.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Farmer Input</FONT></TD></TR></TABLE>> shape=none]
+	A1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/soil.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Soil Data
+(Manual / IoT / Satellite)</FONT></TD></TR></TABLE>> shape=none]
+	A2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/weather.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Weather API</FONT></TD></TR></TABLE>> shape=none]
+	A3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/market.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Market Price Data</FONT></TD></TR></TABLE>> shape=none]
+	A4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/camera.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Leaf Image Input</FONT></TD></TR></TABLE>> shape=none]
+	A -> A1
+	A -> A2
+	A -> A3
+	A -> A4
+	B [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/database.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Data Processing</FONT></TD></TR></TABLE>> shape=none]
+	B1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/feedback.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Cleaning &amp; Normalization</FONT></TD></TR></TABLE>> shape=none]
+	B2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/feature.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Feature Extraction</FONT></TD></TR></TABLE>> shape=none]
+	B3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/firebase.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Store (Firestore)</FONT></TD></TR></TABLE>> shape=none]
+	A -> B
+	B -> B1
+	B -> B2
+	B -> B3
+	C [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/ai.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">AI / ML Engine</FONT></TD></TR></TABLE>> shape=none]
+	C1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/crop.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Crop Recommendation</FONT></TD></TR></TABLE>> shape=none]
+	C2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/leaf.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Disease Detection</FONT></TD></TR></TABLE>> shape=none]
+	C3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/chart.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Price Forecasting</FONT></TD></TR></TABLE>> shape=none]
+	C4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/water.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Irrigation Model</FONT></TD></TR></TABLE>> shape=none]
+	C5 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/feedback.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Feedback Loop</FONT></TD></TR></TABLE>> shape=none]
+	B -> C
+	C -> C1
+	C -> C2
+	C -> C3
+	C -> C4
+	C -> C5
+	D [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/android.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Mobile App (Kotlin)</FONT></TD></TR></TABLE>> shape=none]
+	D1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/app.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Crop Rec Screen</FONT></TD></TR></TABLE>> shape=none]
+	D2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/camera.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Disease Scan</FONT></TD></TR></TABLE>> shape=none]
+	D3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/waterdrop.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Irrigation Advice</FONT></TD></TR></TABLE>> shape=none]
+	D4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/shop.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Agri-Dukaan</FONT></TD></TR></TABLE>> shape=none]
+	D5 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/chat.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Community Forum</FONT></TD></TR></TABLE>> shape=none]
+	D6 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/mic.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Voice Assistant</FONT></TD></TR></TABLE>> shape=none]
+	C -> D
+	D -> D1
+	D -> D2
+	D -> D3
+	D -> D4
+	D -> D5
+	D -> D6
+	E [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/cloud.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Backend &amp; Cloud</FONT></TD></TR></TABLE>> shape=none]
+	E1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/firebase.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Firestore</FONT></TD></TR></TABLE>> shape=none]
+	E2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/login.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Auth</FONT></TD></TR></TABLE>> shape=none]
+	E3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/notification.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Notifications</FONT></TD></TR></TABLE>> shape=none]
+	E4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/api.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">APIs (Flask/FastAPI)</FONT></TD></TR></TABLE>> shape=none]
+	D -> E
+	E -> E1
+	E -> E2
+	E -> E3
+	E -> E4
+	F [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/output.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Farmer Output</FONT></TD></TR></TABLE>> shape=none]
+	F1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/crop.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Recommended Crops</FONT></TD></TR></TABLE>> shape=none]
+	F2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/leaf.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Disease Advice</FONT></TD></TR></TABLE>> shape=none]
+	F3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/water.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Irrigation Plan</FONT></TD></TR></TABLE>> shape=none]
+	F4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/chart.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Market Forecast</FONT></TD></TR></TABLE>> shape=none]
+	F5 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/chat.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Community Insights</FONT></TD></TR></TABLE>> shape=none]
+	E -> F
+	F -> F1
+	F -> F2
+	F -> F3
+	F -> F4
+	F -> F5
+	G [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/future.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Future Enhancements</FONT></TD></TR></TABLE>> shape=none]
+	G1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/mic.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Regional Voice Support</FONT></TD></TR></TABLE>> shape=none]
+	G2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/satellite.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Satellite Imagery</FONT></TD></TR></TABLE>> shape=none]
+	G3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/iot.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">IoT Automation</FONT></TD></TR></TABLE>> shape=none]
+	G4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/market.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Real-time Mandi APIs</FONT></TD></TR></TABLE>> shape=none]
+	G5 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="C:/Users/saurabh dubey/agrisense_chart/icons/govt.png"/></TD></TR><TR><TD><FONT POINT-SIZE="10">Govt/NGO Integration</FONT></TD></TR></TABLE>> shape=none]
+	F -> G
+	G -> G1
+	G -> G2
+	G -> G3
+	G -> G4
+	G -> G5
+}

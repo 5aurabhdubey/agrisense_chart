@@ -1,0 +1,119 @@
+from graphviz import Digraph
+import os
+
+# helper to build HTML-like label for a node that shows an image above the text
+def img_label(img_path, text):
+    # Graphviz HTML labels expect local paths for IMG SRC
+    # ensure forward slashes for cross-platform compatibility
+    p = os.path.abspath(img_path).replace('\\', '/')
+    # Use small table: image row then text row
+    return f'<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="{p}"/></TD></TR><TR><TD><FONT POINT-SIZE="10">{text}</FONT></TD></TR></TABLE>>'
+
+# check icons exist (warn but proceed)
+icons_needed = {
+    'farmer':'icons/farmer.png',
+    'soil':'icons/soil.png',
+    'satellite':'icons/satellite.png',
+    'weather':'icons/weather.png',
+    'market':'icons/market.png',
+    'camera':'icons/camera.png',
+    'database':'icons/database.png',
+    'ai':'icons/ai.png',
+    'crop':'icons/crop.png',
+    'leaf':'icons/leaf.png',
+    'chart':'icons/chart.png',
+    'water':'icons/water.png',
+    'firebase':'icons/firebase.png',
+    'android':'icons/android.png',
+    'shop':'icons/shop.png',
+    'chat':'icons/chat.png',
+    'mic':'icons/mic.png',
+    'cloud':'icons/cloud.png',
+    'notification':'icons/notification.png',
+    'api':'icons/api.png',
+    'future':'icons/future.png',
+    'govt':'icons/govt.png',
+    'iot':'icons/iot.png',
+    'login':'icons/login.png',
+    'feedback':'icons/feedback.png',
+    'feature':'icons/feature.png',
+    'app':'icons/app.png',
+    'waterdrop':'icons/waterdrop.png'
+}
+for k,v in icons_needed.items():
+    if not os.path.exists(v):
+        print(f"Warning: icon missing: {v}  (you can ignore if you don't need it)")
+
+# build graph
+dot = Digraph("AgriSense", format="png")
+dot.attr(rankdir="TB", splines="true", nodesep="0.6", ranksep="0.8", dpi="200")
+
+# Top layer: Farmer Input
+dot.node("A", label=img_label("icons/farmer.png", "Farmer Input"), shape="none")
+dot.node("A1", label=img_label("icons/soil.png", "Soil Data\n(Manual / IoT / Satellite)"), shape="none")
+dot.node("A2", label=img_label("icons/weather.png", "Weather API"), shape="none")
+dot.node("A3", label=img_label("icons/market.png", "Market Price Data"), shape="none")
+dot.node("A4", label=img_label("icons/camera.png", "Leaf Image Input"), shape="none")
+dot.edges([("A","A1"),("A","A2"),("A","A3"),("A","A4")])
+
+# Data Processing Layer
+dot.node("B", label=img_label("icons/database.png","Data Processing"), shape="none")
+dot.node("B1", label=img_label("icons/feedback.png","Cleaning &amp; Normalization"), shape="none")
+dot.node("B2", label=img_label("icons/feature.png" if os.path.exists("icons/feature.png") else "icons/database.png","Feature Extraction"), shape="none")
+dot.node("B3", label=img_label("icons/firebase.png","Store (Firestore)"), shape="none")
+dot.edge("A","B")
+dot.edges([("B","B1"),("B","B2"),("B","B3")])
+
+# AI/ML Engine
+dot.node("C", label=img_label("icons/ai.png","AI / ML Engine"), shape="none")
+dot.node("C1", label=img_label("icons/crop.png","Crop Recommendation"), shape="none")
+dot.node("C2", label=img_label("icons/leaf.png","Disease Detection"), shape="none")
+dot.node("C3", label=img_label("icons/chart.png","Price Forecasting"), shape="none")
+dot.node("C4", label=img_label("icons/water.png","Irrigation Model"), shape="none")
+dot.node("C5", label=img_label("icons/feedback.png","Feedback Loop"), shape="none")
+dot.edge("B","C")
+dot.edges([("C","C1"),("C","C2"),("C","C3"),("C","C4"),("C","C5")])
+
+# Mobile App
+dot.node("D", label=img_label("icons/android.png","Mobile App (Kotlin)"), shape="none")
+dot.node("D1", label=img_label("icons/app.png","Crop Rec Screen"), shape="none")
+dot.node("D2", label=img_label("icons/camera.png","Disease Scan"), shape="none")
+dot.node("D3", label=img_label("icons/waterdrop.png","Irrigation Advice"), shape="none")
+dot.node("D4", label=img_label("icons/shop.png","Agri-Dukaan"), shape="none")
+dot.node("D5", label=img_label("icons/chat.png","Community Forum"), shape="none")
+dot.node("D6", label=img_label("icons/mic.png","Voice Assistant"), shape="none")
+dot.edge("C","D")
+dot.edges([("D","D1"),("D","D2"),("D","D3"),("D","D4"),("D","D5"),("D","D6")])
+
+# Backend & Cloud
+dot.node("E", label=img_label("icons/cloud.png","Backend &amp; Cloud"), shape="none")
+dot.node("E1", label=img_label("icons/firebase.png","Firestore"), shape="none")
+dot.node("E2", label=img_label("icons/login.png","Auth"), shape="none")
+dot.node("E3", label=img_label("icons/notification.png","Notifications"), shape="none")
+dot.node("E4", label=img_label("icons/api.png","APIs (Flask/FastAPI)"), shape="none")
+dot.edge("D","E")
+dot.edges([("E","E1"),("E","E2"),("E","E3"),("E","E4")])
+
+# Farmer Output
+dot.node("F", label=img_label("icons/output.png","Farmer Output"), shape="none")
+dot.node("F1", label=img_label("icons/crop.png","Recommended Crops"), shape="none")
+dot.node("F2", label=img_label("icons/leaf.png","Disease Advice"), shape="none")
+dot.node("F3", label=img_label("icons/water.png","Irrigation Plan"), shape="none")
+dot.node("F4", label=img_label("icons/chart.png","Market Forecast"), shape="none")
+dot.node("F5", label=img_label("icons/chat.png","Community Insights"), shape="none")
+dot.edge("E","F")
+dot.edges([("F","F1"),("F","F2"),("F","F3"),("F","F4"),("F","F5")])
+
+# Future Enhancements
+dot.node("G", label=img_label("icons/future.png","Future Enhancements"), shape="none")
+dot.node("G1", label=img_label("icons/mic.png","Regional Voice Support"), shape="none")
+dot.node("G2", label=img_label("icons/satellite.png","Satellite Imagery"), shape="none")
+dot.node("G3", label=img_label("icons/iot.png","IoT Automation"), shape="none")
+dot.node("G4", label=img_label("icons/market.png","Real-time Mandi APIs"), shape="none")
+dot.node("G5", label=img_label("icons/govt.png","Govt/NGO Integration"), shape="none")
+dot.edge("F","G")
+dot.edges([("G","G1"),("G","G2"),("G","G3"),("G","G4"),("G","G5")])
+
+# render
+out = dot.render("agrisense_architecture_icons", cleanup=True)
+print("Generated:", out)
